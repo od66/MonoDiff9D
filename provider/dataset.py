@@ -167,8 +167,8 @@ class TrainingDataset(Dataset):
             depth = load_composed_depth(img_path) #flase
         else:
             # depth = load_depth(img_path)
-            depth = np.load(img_path + '_dinov2_depth.npy')
-            depth = depth.squeeze(0).squeeze(0)
+            depth = cv2.imread(img_path + '_depth.png', cv2.IMREAD_UNCHANGED); depth = depth[:,:,0] if len(depth.shape) == 3 else depth
+            depth = depth
         if depth is None:
             index = np.random.randint(self.__len__())
             return self.__getitem__(index)
@@ -388,7 +388,7 @@ class TestDataset():
         # # pts
         # cam_fx, cam_fy, cam_cx, cam_cy = self.intrinsics
         # depth = np.load(image_path + '_dinov2_large_depth.npy')
-        # depth = depth.squeeze(0).squeeze(0)
+        # depth = depth
         # depth = fill_missing(depth, 1, 1)
 
         # xmap = self.xmap
@@ -511,7 +511,7 @@ class TestDataset():
         # pts
         cam_fx, cam_fy, cam_cx, cam_cy = self.intrinsics
         depth = np.load(image_path + '_dinov2_large_depth.npy')
-        depth = depth.squeeze(0).squeeze(0)
+        depth = depth
         depth = fill_missing(depth, 1, 1)
         # depth = load_depth(image_path) #480*640
         # depth = fill_missing(depth, self.norm_scale, 1)
@@ -626,7 +626,7 @@ class TestCAMERADataset():
         self.sample_num = config.sample_num
 
         # result_pkl_list = glob.glob(os.path.join(self.data_dir, 'data', 'mrcnn_results', dataset, 'results_*.pkl'))
-        result_pkl_list = glob.glob(os.path.join(self.data_dir, 'data', 'segmentation_results', 'CAMERA25', 'results_*.pkl'))
+        result_pkl_list = glob.glob(os.path.join(self.data_dir, 'data', 'segmentation_results', 'test_trainedwithMask', 'results_*.pkl'))
         self.result_pkl_list = sorted(result_pkl_list)
         n_image = len(result_pkl_list)
         print('no. of test images: {}\n'.format(n_image))
@@ -666,8 +666,8 @@ class TestCAMERADataset():
         if os.path.exists(image_path + '_dinov2_large_depth.npy'):
             depth = np.load(image_path + '_dinov2_large_depth.npy')
         else:
-            depth = np.load(image_path + '_dinov2_depth.npy')
-        depth = depth.squeeze(0).squeeze(0)
+            depth = cv2.imread(image_path + '_depth.png', cv2.IMREAD_UNCHANGED); depth = depth[:,:,0] if len(depth.shape) == 3 else depth
+        depth = depth
         if self.dataset == 'real_test':
             depth = fill_missing(depth, 1, 1)
 

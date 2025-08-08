@@ -97,10 +97,10 @@ if __name__ == "__main__":
 
         # data loader
 
-        TestingDataset = TestDataset
-        dataset = TestingDataset(cfg.test, BASE_DIR)
-        # TestingCAMERADataset = TestCAMERADataset
-        # dataset = TestingCAMERADataset(cfg.test, BASE_DIR)
+        # TestingDataset = TestDataset
+        # dataset = TestingDataset(cfg.test, BASE_DIR)
+        TestingCAMERADataset = TestCAMERADataset
+        dataset = TestingCAMERADataset(cfg.test, BASE_DIR)
 
         dataloder = torch.utils.data.DataLoader(
                 dataset,
